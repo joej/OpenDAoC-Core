@@ -135,6 +135,7 @@ Scripts.Players.Battlegroup.ListenMode:			The listen mode of battlegroup is swit
 Scripts.Players.Battlegroup.Moderator:			{0} becomes a moderator.
 Scripts.Players.Battlegroup.RemoveModerator:	{0} is no longer a moderator.
 Scripts.Players.Battlegroup.NewLeader:			{0} is the new leader of the battlegroup.
+Scripts.Players.Battlegroup.NoBattleGroup:		That battlegroup no longer exists.
 Scripts.Players.Battlegroup.NoPlayer:			There is no player with this name.
 Scripts.Players.Battlegroup.NotBattleGroupLeader:	This player is not a leader of a battlegroup.
 Scripts.Players.Battlegroup.NotBattleGroupMember:	This player is not a member of a battlegroup.
@@ -240,6 +241,7 @@ Scripts.Players.Chatgroup.LeaderCommand:		You must be a leader of the chat group
 Scripts.Players.Chatgroup.LeaderInvite:			You must be the leader to invite a player to join the chat group.
 Scripts.Players.Chatgroup.ListenMode:			The listen mode of chatgroup is switch 
 Scripts.Players.Chatgroup.Moderator:			{0} becomes a moderator.
+Scripts.Players.Chatgroup.NoChatGroup:			That chatgroup no longer exists.
 Scripts.Players.Chatgroup.NoPlayer:			There is no player with this name.
 Scripts.Players.Chatgroup.NotChatGroupLeader:		This player is not a leader of a chatgroup.	
 Scripts.Players.Chatgroup.NotChatGroupMember:		This player is not a member of a chatgroup.	
@@ -536,6 +538,7 @@ Scripts.Player.Guild.WithdrawTooMuch:			You cannot withdraw that much money from
 Scripts.Players.Language.Current:			Your language is currently set to: {0}.
 Scripts.Players.Language.Set:				You change your server display language to {0}.
 Scripts.Players.Language.AvailableLanguages: Available languages: {0}
+Scripts.Players.Language.LanguageNotSupported:	The language {0} is not supported.
 
 ## /pray
 GamePlayer.Pray.AlreadyPraying:					You are already praying!

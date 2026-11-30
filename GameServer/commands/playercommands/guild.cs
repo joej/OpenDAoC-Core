@@ -256,7 +256,7 @@ namespace DOL.GS.Commands
 
 						if (!GuildMgr.RenameGuild(oldName, newName))
 						{
-							client.Out.SendMessage(LanguageMgr.GetTranslation(client.Account.Language, "Scripts.Player.Guild.Help.GuildNotExist"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
+							client.Out.SendMessage(LanguageMgr.GetTranslation(client.Account.Language, "Scripts.Player.Guild.GuildNotExist"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
 							return;
 						}
 
@@ -309,7 +309,7 @@ namespace DOL.GS.Commands
 
 						if (!GuildMgr.DoesGuildExist(guildname))
 						{
-							client.Out.SendMessage(LanguageMgr.GetTranslation(client.Account.Language, "Scripts.Player.Guild.Help.GuildNotExist"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
+							client.Out.SendMessage(LanguageMgr.GetTranslation(client.Account.Language, "Scripts.Player.Guild.GuildNotExist"), eChatType.CT_System, eChatLoc.CL_SystemWindow);
 							return;
 						}
 
@@ -575,7 +575,7 @@ namespace DOL.GS.Commands
 								string amotd = client.Player.Guild.alliance.DbAlliance.Motd;
 								if (!string.IsNullOrEmpty(amotd) && client.Player.GuildRank.AcHear)
 								{
-									client.Out.SendMessage(LanguageMgr.GetTranslation(client.Account.Language, "Scripts.Player.Guild.InfoaMotd", amotd), eChatType.CT_Guild, eChatLoc.CL_SystemWindow);
+									client.Out.SendMessage(LanguageMgr.GetTranslation(client.Account.Language, "Scripts.Player.Guild.InfoAMotd", amotd), eChatType.CT_Guild, eChatLoc.CL_SystemWindow);
 								}
 							}
 							if (client.Player.Guild.ClaimedKeeps.Count > 0)

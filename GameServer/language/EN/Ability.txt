@@ -111,6 +111,7 @@ Effects.InterceptEffect.XNoAttemptInterceptYou:	{0} is no longer attempting to i
 Effects.InterceptEffect.InterceptedByName:		{0} intercepted by {1}
 Effects.InterceptEffect.XInterceptingY:			{0} is intercepting for {0}
 Skill.Ability.Intercept.CannotUse.InterceptTargetAlreadyInterceptedEffect:	{0} is already intercepting for {1}.
+Skill.Ability.Intercept.CannotUse.CantInterceptYourself:	You can't intercept attacks for yourself!
 Skill.Ability.Intercept.CannotUse.NotInGroup:	You can only take intercept attacks for players in your group!
 Skill.Ability.Intercept.CancelTargetNull:	You are no longer attempting to intercept attacks for anyone.
 GameLiving.AttackData.YouStepInFront:		You step in front of {0} and take the blow!
