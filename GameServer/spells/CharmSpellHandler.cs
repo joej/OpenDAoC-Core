@@ -485,7 +485,6 @@ namespace DOL.GS.Spells
                         list.Add(LanguageMgr.GetTranslation(((GamePlayer) Caster).Client, "CharmSpell.DelveInfo.Desc.HumanoidAnimalInsectMagicalUndead"));
                         break;
                 }
-                list.Add(LanguageMgr.GetTranslation(((GamePlayer) Caster).Client, "CharmSpell.DelveInfo.Desc.NonNamedEpic"));
                 list.Add(" "); //empty line
                 if (Spell.InstrumentRequirement != 0)
                     list.Add(LanguageMgr.GetTranslation(((GamePlayer) Caster).Client, "DelveInfo.InstrumentRequire", GlobalConstants.InstrumentTypeToName(Spell.InstrumentRequirement)));

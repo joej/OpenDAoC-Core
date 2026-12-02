@@ -724,7 +724,15 @@ namespace DOL.GS
 
             foreach (string allowed in Util.SplitCSV(item.AllowedClasses, true))
             {
-                if (m_player.CharacterClass.ID == int.Parse(allowed))
+                if (!int.TryParse(allowed, out int classId))
+                {
+                    if (Log.IsErrorEnabled)
+                        Log.Error($"Invalid class ID '{allowed}' in {nameof(item.AllowedClasses)} (Item: {item})");
+
+                    continue;
+                }
+
+                if (m_player.CharacterClass.ID == classId)
                     return true;
             }
 

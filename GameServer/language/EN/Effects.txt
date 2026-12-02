@@ -20,9 +20,9 @@ Amnesia.MessageToArea:      {0} forgets what they were doing!
 ## Misc
 Effects.BannerOfWardingEffect.Name:				Banner of Warding
 Effects.BannerOfWardingEffect.Description:		Grants a 10% bonus to all magical resists.
-Effects.BannerOfShieldingEffect.Name			Banner of Shielding
+Effects.BannerOfShieldingEffect.Name:			Banner of Shielding
 Effects.BannerOfShieldingEffect.Description:	Grants a 6% bonus to all melee resists.
-Effects.BannerOfFreedomEffect.Name				Banner of Freedom
+Effects.BannerOfFreedomEffect.Name:				Banner of Freedom
 Effects.BannerOfFreedomEffect.Description:		Reduces all Crowd Controls by 6%.
 Effects.BannerOfBesiegingEffect.Name:			Banner of Besieging
 Effects.BannerOfBesiegingEffect.Description:	Reduces the fireing speed of siegeweapons by 6%.
