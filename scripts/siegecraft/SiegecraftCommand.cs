@@ -100,13 +100,42 @@ namespace DOL.GS.PacketHandler.Client.v168
 				if (menuId == (byte) Commands.SiegecraftCommandHandler.WINDOW_TYPE)
 				{
 					if (itemSlot < recipes.Length)
-						player.CraftItem(recipes[itemSlot]);
+						Craft(player, recipes[itemSlot]);
 
 					return;
 				}
 			}
 
 			base.HandlePacketInternal(client, packet);
+		}
+
+		// The craft's own reasons go to the system window, away from where the player clicked,
+		// so a craft that doesn't start also gets a dialog.
+		private static void Craft(GamePlayer player, ushort recipeId)
+		{
+			bool wasCrafting = player.IsCrafting;
+			player.CraftItem(recipeId);
+
+			if (wasCrafting || player.IsCrafting)
+				return;
+
+			Recipe recipe = RecipeDB.FindBy(recipeId);
+			List<string> missing = [];
+
+			foreach (Ingredient ingredient in recipe.Ingredients)
+			{
+				int have = player.Inventory.GetItemRange(eInventorySlot.FirstBackpack, eInventorySlot.LastBackpack)
+					.Where(item => item != null && item.Name == ingredient.Material.Name)
+					.Sum(item => item.Count);
+
+				if (have < ingredient.Count)
+					missing.Add($"({ingredient.Count - have}) {ingredient.Material.Name}");
+			}
+
+			string message = missing.Count > 0
+				? $"You can't build the {recipe.Product.Name}. You are missing:\n{string.Join("\n", missing)}"
+				: $"You can't build the {recipe.Product.Name} right now. See the system window for the reason.";
+			player.Out.SendCustomDialog(message, null);
 		}
 	}
 }
