@@ -156,7 +156,7 @@ namespace DOL.GS.PacketHandler.Client.v168
 
             client.Out.SendCharacterRenameReply(false);
 
-            if (accountSlot / 100 is >= (int) eRealm._FirstPlayerRealm and <= (int) eRealm._LastPlayerRealm)
+            if (accountSlot / 100 is >= (int) eRealm.Albion and <= (int) eRealm.Hibernia)
                 client.Out.SendCharacterOverview((eRealm) (accountSlot / 100));
         }
     }

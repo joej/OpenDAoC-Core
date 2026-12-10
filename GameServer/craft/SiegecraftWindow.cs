@@ -21,8 +21,8 @@ namespace DOL.GS
 		public const eMerchantWindowType WINDOW_TYPE = eMerchantWindowType.Normal;
 
 		// Per realm, built at server start: the window, and the recipe id behind each of its slots.
-		private static readonly MerchantTradeItems[] _windows = new MerchantTradeItems[(int) eRealm._LastPlayerRealm + 1];
-		private static readonly ushort[][] _recipeIds = new ushort[(int) eRealm._LastPlayerRealm + 1][];
+		private static readonly MerchantTradeItems[] _windows = new MerchantTradeItems[(int) eRealm.Hibernia + 1];
+		private static readonly ushort[][] _recipeIds = new ushort[(int) eRealm.Hibernia + 1][];
 
 		[GameServerStartedEvent]
 		public static void OnServerStarted(DOLEvent e, object sender, EventArgs arguments)
@@ -34,7 +34,7 @@ namespace DOL.GS
 		{
 			List<(ushort Id, Recipe Recipe)>[] recipes = new List<(ushort, Recipe)>[_windows.Length];
 
-			for (int realm = (int) eRealm._FirstPlayerRealm; realm < recipes.Length; realm++)
+			for (int realm = (int) eRealm.Albion; realm < recipes.Length; realm++)
 				recipes[realm] = [];
 
 			foreach (DbCraftedItem row in DOLDB<DbCraftedItem>.SelectObjects(DB.Column("CraftingSkillType").IsEqualTo((int) eCraftingSkill.SiegeCrafting)))
@@ -55,11 +55,11 @@ namespace DOL.GS
 
 				int realm = recipe?.Product?.Realm ?? 0;
 
-				if (realm >= (int) eRealm._FirstPlayerRealm && realm < recipes.Length)
+				if (realm >= (int) eRealm.Albion && realm < recipes.Length)
 					recipes[realm].Add((id, recipe));
 			}
 
-			for (int realm = (int) eRealm._FirstPlayerRealm; realm < recipes.Length; realm++)
+			for (int realm = (int) eRealm.Albion; realm < recipes.Length; realm++)
 			{
 				List<(ushort Id, Recipe Recipe)> list = recipes[realm];
 				list.Sort(static (a, b) =>

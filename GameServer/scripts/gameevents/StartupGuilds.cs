@@ -59,22 +59,17 @@ namespace DOL.GS.GameEvents
             
             CheckStartupGuilds();            
 		}
-		
+
 		/// <summary>
 		/// Try to recreate Startup Guild
 		/// </summary>
 		[RefreshCommandAttribute]
 		public static void CheckStartupGuilds()
 		{
-            foreach (eRealm currentRealm in Enum.GetValues(typeof(eRealm)))
-			{
-				if (currentRealm == eRealm.None || currentRealm == eRealm.Door)
-					continue;
-				
-				CheckGuild(currentRealm,LanguageMgr.GetTranslation(ServerProperties.Properties.SERV_LANGUAGE, string.Format("Guild.StartupGuild.{0}", GlobalConstants.RealmToName(currentRealm))));
-			}
+			for (eRealm realm = RealmRange.FirstPlayer; realm <= RealmRange.LastPlayer; realm++)
+				CheckGuild(realm, LanguageMgr.GetTranslation(Properties.SERV_LANGUAGE, $"Guild.StartupGuild.{realm}"));
 		}
-		
+
 		/// <summary>
 		/// Remove event handler on server shutdown.
 		/// </summary>
@@ -102,7 +97,7 @@ namespace DOL.GS.GameEvents
 				return;
 
 			DbCoreCharacter character = chArgs.Character;
-			string guildName = LanguageMgr.GetTranslation(Properties.SERV_LANGUAGE, string.Format("Guild.StartupGuild.{0}", GlobalConstants.RealmToName((eRealm) character.Realm)));
+			string guildName = LanguageMgr.GetTranslation(Properties.SERV_LANGUAGE, string.Format("Guild.StartupGuild.{0}", ((eRealm) character.Realm).ToString()));
 			Guild guild = GuildMgr.GetGuildByName(guildName);
 
 			if (guild != null)
