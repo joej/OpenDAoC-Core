@@ -225,6 +225,7 @@ SkillBase.RegisterPropertyNames.CharismaBonusCap:		Bonus to Charisma attribute b
 SkillBase.RegisterPropertyNames.BonusToArmorAbsorption:	Bonus to armor absorption (ABS)
 SkillBase.RegisterPropertyNames.BonusToArmorFactor:		Bonus to armor factor (AF)
 SkillBase.RegisterPropertyNames.CastingSpeed:			Bonus to casting speed
+SkillBase.RegisterPropertyNames.OffhandChanceAndDamage:	Bonus to offhand chance and damage
 SkillBase.RegisterPropertyNames.BladeturnReinforcement:	- Bladeturn reinforcement: {0}% (PvE Only)
 #BlockChance has been commented out as a PvE-only bonus - line 1791 in GameServer\packets\Client\168\DetailDisplayHandler.cs
 #SkillBase.RegisterPropertyNames.BlockChance:			- Block: {0}% (PvE Only)
