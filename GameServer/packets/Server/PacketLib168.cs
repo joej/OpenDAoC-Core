@@ -101,6 +101,15 @@ namespace DOL.GS.PacketHandler
 			return (byte) (error is eLoginError.AccountNotice ? eLoginError.Unknown : error);
 		}
 
+		public virtual void SendCharacterRenameReply(bool success)
+		{
+			using (var pak = GameLoop.GetObjectForTick<GSTCPPacketOut>().Init(GetPacketCode(eServerPackets.CharacterRenameReply)))
+			{
+				pak.WriteByte((byte) (success ? 1 : 0));
+				SendTCP(pak);
+			}
+		}
+
 		public virtual void SendLoginDenied(eLoginError et)
 		{
 			using (var pak = GameLoop.GetObjectForTick<GSTCPPacketOut>().Init(GetPacketCode(eServerPackets.LoginDenied)))
